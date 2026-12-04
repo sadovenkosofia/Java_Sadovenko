@@ -8,6 +8,12 @@ import ua.edu.ucu.apps.flowerstore.flower.FlowerType;
 public record FlowerSpec(FlowerType type, FlowerColor color, Double maxPrice) {
 
     public boolean matches(Flower flower) {
-        throw new UnsupportedOperationException("TODO");
+        if (type != null && flower.getFlowerType() != type) {
+            return false;
+        }
+        if (color != null && !color.toString().equals(flower.getColor())) {
+            return false;
+        }
+        return maxPrice == null || flower.getPrice() <= maxPrice;
     }
 }
